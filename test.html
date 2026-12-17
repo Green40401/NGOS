@@ -951,7 +951,7 @@ function skCss(){if(document.getElementById('skcss'))return;const s=document.cre
 .sksw button.on{background:var(--card);color:var(--tx);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.08)}
 .skbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px;border:1px solid var(--bd);border-radius:var(--rad);background:var(--card);position:relative;z-index:6}
 .skbar select,.skbar .skq{height:34px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit;font-size:13px;padding:0 10px}
-.skbar .skq{min-width:140px;flex:1;max-width:220px}.skbar .stcity>button{min-width:150px}
+.skbar .skq{min-width:110px;flex:1 1 110px;max-width:220px}.skbar .stcity>button{min-width:140px}.skbar{gap:6px}.skseg button{padding:5px 10px}
 .skbar .sp{flex:1}
 .skseg{display:inline-flex;padding:3px;gap:3px;border-radius:9px;background:var(--sub)}
 .skseg button{border:0;background:none;color:var(--mu);font:inherit;font-size:13px;padding:5px 11px;border-radius:7px;cursor:pointer;display:flex;align-items:center;gap:6px}
@@ -977,11 +977,14 @@ function skCss(){if(document.getElementById('skcss'))return;const s=document.cre
 .skt th.c0,.skt td.c0{position:sticky;left:0;z-index:1;background:var(--card);text-align:left;width:270px;min-width:270px;max-width:270px;border-right:1px solid var(--bd)}
 .skt th.c0{z-index:3}.skt th.so{cursor:pointer}.skt th.so:hover{color:var(--ac)}
 .skt td{padding:8px 10px;border-bottom:1px solid var(--bd);text-align:right;white-space:nowrap;vertical-align:middle}
-.skt tr.rw{cursor:pointer}.skt tr.rw:hover td{filter:brightness(.98)}.skt tr.rw:hover td.c0{background:var(--sub)}
+.skt tr.rw{cursor:pointer}.skt tr.rw:hover td.hc{box-shadow:inset 0 0 0 999px rgba(0,0,0,.035)}[data-theme=dark] .skt tr.rw:hover td.hc{box-shadow:inset 0 0 0 999px rgba(255,255,255,.04)}.skt tr.rw:hover td.c0{background:var(--sub)}
 .skt td.c0 .nm{white-space:normal;line-height:1.3;font-weight:500;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .skt td.c0 .mt{font-size:11px;color:var(--mu);margin-top:2px;display:flex;align-items:center;gap:5px}
 .skt td.c0 .mt i{width:8px;height:8px;border-radius:2px;display:inline-block}
-.skt td.hc{min-width:86px;border-left:1px solid var(--card)}
+.skt td.hc{min-width:88px;border-left:1px solid var(--card);background:hsl(var(--h) 72% calc(95% - var(--e) * 12%));color:#0F1A16}
+.skt td.hc small{color:rgba(15,26,22,.62)}.skt td.hc.nil{background:none;color:var(--mu)}
+[data-theme=dark] .skt td.hc{background:hsl(var(--h) calc(8% + var(--e) * 50%) calc(15% + var(--e) * 9%));color:#F1F5F3}
+[data-theme=dark] .skt td.hc small{color:rgba(241,245,243,.66)}[data-theme=dark] .skt td.hc.nil{background:none;color:var(--mu)}
 .skt td.hc b{display:block;font-weight:600}.skt td.hc small{font-size:10.5px;font-weight:600}
 .skt th.skp{color:#C2410C}.skt td.skp{background-image:repeating-linear-gradient(135deg,transparent 0 6px,rgba(194,65,12,.06) 6px 8px)}
 .up{color:#059669}.dn{color:#DC2626}.skt td.lt{font-weight:600}
@@ -994,7 +997,28 @@ function skCss(){if(document.getElementById('skcss'))return;const s=document.cre
 .skpg button:disabled{opacity:.4;cursor:default}
 #sktip{position:fixed;z-index:80;pointer-events:none;background:#0F172A;color:#F8FAFC;border-radius:8px;padding:9px 11px;font-size:12px;line-height:1.55;box-shadow:0 8px 24px rgba(0,0,0,.25);display:none;min-width:170px}
 #sktip b{display:block;margin-bottom:3px;font-size:12.5px}#sktip span{color:#94A3B8}
-.sklg{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--mu)}.sklg i{display:inline-block;width:70px;height:8px;border-radius:4px;background:linear-gradient(90deg,rgba(5,150,105,.06),rgba(5,150,105,.55))}
+.sklg{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--mu)}.sklg i{display:inline-block;width:84px;height:8px;border-radius:4px;background:linear-gradient(90deg,hsl(0 72% 72%),hsl(45 85% 70%),hsl(135 55% 60%))}
+html .skseg button.on,html .sksw button.on,html .stpf button.on{background:#fff;color:#065F46;font-weight:600;box-shadow:0 0 0 1px rgba(5,150,105,.35),0 1px 2px rgba(15,26,22,.08)}
+[data-theme=dark] .skseg,[data-theme=dark] .sksw,[data-theme=dark] .stpf{background:#0C1311;box-shadow:inset 0 0 0 1px var(--bd)}
+[data-theme=dark] .skseg button,[data-theme=dark] .sksw button,[data-theme=dark] .stpf button{color:#9FB2AB}
+[data-theme=dark] .skseg button:hover,[data-theme=dark] .sksw button:hover,[data-theme=dark] .stpf button:hover{color:#E5ECE9}
+[data-theme=dark] .skseg button.on,[data-theme=dark] .sksw button.on,[data-theme=dark] .stpf button.on{background:rgba(52,211,153,.14);color:#6EE7B7;box-shadow:inset 0 0 0 1px rgba(52,211,153,.38)}
+.skseg button:focus-visible,.sksw button:focus-visible,.skchip:focus-visible,.skpg button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+[data-theme=dark] .skbar select,[data-theme=dark] .skbar .skq,[data-theme=dark] .stcity>button{background:#0C1311;border-color:var(--bd2);color:var(--tx)}
+[data-theme=dark] .skchip{background:#0C1311}[data-theme=dark] .skchip.on{border-color:#34D399;box-shadow:0 0 0 1px #34D399 inset;background:rgba(52,211,153,.08)}
+.skst.s-Growing{color:#047857;background:rgba(5,150,105,.12)}.skst.s-Declining{color:#B91C1C;background:rgba(220,38,38,.1)}.skst.s-Stable{color:var(--mu);background:var(--sub)}.skst.s-New{color:#6D28D9;background:rgba(124,58,237,.1)}.skst.s-Dormant{color:#B45309;background:rgba(217,119,6,.12)}
+.ic.s-Growing{color:#047857}.ic.s-Declining{color:#B91C1C}.ic.s-New{color:#6D28D9}.ic.s-Dormant{color:#B45309}.ic.s-Stable{color:var(--mu)}
+[data-theme=dark] .skst.s-Growing,[data-theme=dark] .ic.s-Growing{color:#6EE7B7}[data-theme=dark] .skst.s-Growing{background:rgba(52,211,153,.13)}
+[data-theme=dark] .skst.s-Declining,[data-theme=dark] .ic.s-Declining{color:#FCA5A5}[data-theme=dark] .skst.s-Declining{background:rgba(248,113,113,.13)}
+[data-theme=dark] .skst.s-New,[data-theme=dark] .ic.s-New{color:#C4B5FD}[data-theme=dark] .skst.s-New{background:rgba(167,139,250,.14)}
+[data-theme=dark] .skst.s-Dormant,[data-theme=dark] .ic.s-Dormant{color:#FCD34D}[data-theme=dark] .skst.s-Dormant{background:rgba(251,191,36,.12)}
+[data-theme=dark] .skst.s-Stable{background:#1A2522;color:#B6C4BF}
+[data-theme=dark] .up{color:#34D399}[data-theme=dark] .dn{color:#F87171}
+[data-theme=dark] .skkp .dl.up{color:#34D399}[data-theme=dark] .skkp .dl.dn{color:#F87171}
+[data-theme=dark] .sktr{border-color:#3A4A44;color:#B6C4BF}[data-theme=dark] .sktr.t1{border-color:#34D399;color:#6EE7B7}
+[data-theme=dark] .skpg button,[data-theme=dark] .skpg select{background:#0C1311;border-color:var(--bd2)}
+[data-theme=dark] .skt th,[data-theme=dark] .skt th.c0,[data-theme=dark] .skt td.c0{background:var(--card)}
+[data-theme=dark] .skt th.skp{color:#FDBA74}
 @media(max-width:1100px){.skkp{grid-template-columns:repeat(2,minmax(0,1fr))}.skg,.skdd{grid-template-columns:1fr}}`;document.head.appendChild(s)}
 
 function skCalc(D){const st=skS(),g=st.g,L=D.skuList||[],rows=(g=='m'?D.skuM:D.skuW)||[];if(!L.length||!rows.length)return null;
@@ -1051,7 +1075,7 @@ let h=`<div class="skbar"><div class="skseg">${[['w','Weekly'],['m','Monthly']].
 <select aria-label="Period" onchange="QC.sk.n=+this.value;QC.sk.pg=0;R()">${opts.map(n=>`<option value="${n}" ${n==st.n?'selected':''}>Last ${n} ${unit}s</option>`).join('')}</select>
 <div class="skseg">${['All',...plats].map(p=>`<button class="${st.p==p?'on':''}" onclick="QC.sk.p='${p}';QC.sk.cats=[];QC.sk.pg=0;R()">${p!='All'&&PL[p]?.i?`<img src="${PL[p].i}" alt="">`:''}${p=='All'?'All platforms':p}</button>`).join('')}</div>
 <div class="stcity"><button aria-expanded="${!!st.cdd}" onclick="QC.sk.cdd=!QC.sk.cdd;R();setTimeout(()=>document.getElementById('skcq')?.focus(),0)">${st.cats.length?(st.cats.length>1?st.cats.length+' categories':esc(st.cats[0])):'Category: All'}<span aria-hidden="true">▾</span></button>${st.cdd?`<div class="stdd"><input id="skcq" placeholder="Search category" value="${esc(st.cq||'')}" oninput="QC.sk.cq=this.value;const p=this.selectionStart;R();const e=document.getElementById('skcq');e.focus();e.setSelectionRange(p,p)"><div class="lst">${cl.map(c=>`<label><input type="checkbox" ${st.cats.includes(c)?'checked':''} onchange="const a=QC.sk.cats,i=a.indexOf('${esq(c)}');i<0?a.push('${esq(c)}'):a.splice(i,1);QC.sk.pg=0;R()">${esc(c)}<span>${esc(plats.filter(p=>L.some(x=>x[0]==p&&x[2]==c)).join(', '))}</span></label>`).join('')||'<div class="kl" style="padding:8px">No category matches.</div>'}</div><div class="ft"><button class="btn" onclick="QC.sk.cats=[];R()">Clear</button><button class="btn p" onclick="QC.sk.cdd=false;R()">Done</button></div></div>`:''}</div>
-<input class="skq" id="skq" type="search" placeholder="Search SKU name" value="${esc(st.q||'')}" oninput="QC.sk.q=this.value;QC.sk.pg=0;const p=this.selectionStart;R();const e=document.getElementById('skq');e.focus();e.setSelectionRange(p,p)">
+<input class="skq" id="skq" type="search" placeholder="Search SKU" value="${esc(st.q||'')}" oninput="QC.sk.q=this.value;QC.sk.pg=0;const p=this.selectionStart;R();const e=document.getElementById('skq');e.focus();e.setSelectionRange(p,p)">
 <span class="sp"></span><div class="skseg">${[['s','Sales value'],['u','Units']].map(([k,l])=>`<button class="${st.mode==k?'on':''}" onclick="QC.sk.mode='${k}';R()">${l}</button>`).join('')}</div></div>`;
 // KPIs
 const pdr=(a,b,da,db)=>b&&a!=null&&db?(a/da)/(b/db)-1:null,dl=(v,inv)=>v==null?'':`<span class="dl ${(inv?-v:v)>=0?'up':'dn'}">${v>=0?'▲':'▼'} ${Math.abs(v*100).toFixed(1)}%</span>`,vs=prv?`vs previous ${st.n} ${unit}s · per day`:`no earlier ${st.n} ${unit}s to compare`;
@@ -1069,27 +1093,27 @@ h+=`<div class="skg"><div class="card"><div class="ct">${U?'Units sold':'Sales v
 <div class="card"><div class="ct">Biggest movers <span class="kl">${ma&&mb?esc(skLab(mb,g).join(' '))+' vs '+esc(skLab(ma,g).join(' ')):''}</span></div>${ma&&mb?`<div class="skmv"><h4 class="up">↗ Gaining</h4>${gain.map(mvr).join('')||'<div class="kl">No SKU grew.</div>'}<h4 class="dn">↘ Losing</h4>${lose.map(mvr).join('')||'<div class="kl">No SKU fell.</div>'}</div>`:'<div class="kl">Needs two complete periods.</div>'}</div></div>`;
 // status chips
 const cnt={};for(const o of sk){cnt[o.s]=cnt[o.s]||{n:0,v:0};cnt[o.s].n++;cnt[o.s].v+=o.tot}
-h+=`<div class="skchips">${[['','All SKUs',sk.length,T],...['Growing','Declining','Stable','New','Dormant'].filter(s=>cnt[s]).map(s=>[s,s,cnt[s].n,cnt[s].v])].map(([k,l,n,v])=>`<button class="skchip ${st.sf==k?'on':''}" onclick="QC.sk.sf='${k}';QC.sk.pg=0;R()">${k?`<span style="color:${SKC[k][0]}">${SKC[k][2]}</span>`:''}${l} <b>${n}</b><span>${skK(v,U)}</span></button>`).join('')}</div>`;
+h+=`<div class="skchips">${[['','All SKUs',sk.length,T],...['Growing','Declining','Stable','New','Dormant'].filter(s=>cnt[s]).map(s=>[s,s,cnt[s].n,cnt[s].v])].map(([k,l,n,v])=>`<button class="skchip ${st.sf==k?'on':''}" onclick="QC.sk.sf='${k}';QC.sk.pg=0;R()">${k?`<span class="ic s-${k}">${SKC[k][2]}</span>`:''}${l} <b>${n}</b><span>${skK(v,U)}</span></button>`).join('')}</div>`;
 // table
 let list=sk.filter(o=>!st.sf||o.s==st.sf);const so=st.sort,dr=st.dir;
 list.sort((a,b)=>so=='n'?dr*L[a.i][1].localeCompare(L[b.i][1]):so=='l'?dr*((isFinite(a.lc)?a.lc:a.lc==Infinity?9:-9)-(isFinite(b.lc)?b.lc:b.lc==Infinity?9:-9)):so=='s'?dr*(['Growing','New','Stable','Declining','Dormant'].indexOf(a.s)-['Growing','New','Stable','Declining','Dormant'].indexOf(b.s)):dr*(a.tot-b.tot));
 const pages=Math.max(1,Math.ceil(list.length/st.ps));if(st.pg>=pages)st.pg=pages-1;const shown=list.slice(st.pg*st.ps,(st.pg+1)*st.ps),cols=[...win].reverse();
 const sh=(k,l,s)=>`<th class="so" onclick="QC.sk.sort=='${k}'?QC.sk.dir*=-1:(QC.sk.sort='${k}',QC.sk.dir=${k=='n'?1:-1});R()">${st.sort==k?(st.dir<0?'↓ ':'↑ '):''}${l}${s?`<small>${s}</small>`:''}</th>`;
-h+=`<div class="card"><div class="ct" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">Each SKU by ${unit} <span class="kl" style="flex:1">${U?'Units':'Sales value'} per ${unit}, latest first. Small figure = change vs the previous ${unit}, per day. Click a SKU for its cities and full numbers.</span><span class="sklg">slower<i></i>SKU's best pace</span><button class="btn" onclick="skCsv()" title="Download CSV">⤓ CSV</button></div>
+h+=`<div class="card"><div class="ct" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">Each SKU by ${unit} <span class="kl" style="flex:1">${U?'Units':'Sales value'} per ${unit}, latest first. Colour shows each SKU's pace from its slowest ${unit} (red) to its best (green). Small figure = change vs the previous ${unit}, per day. Click a SKU for its cities and full numbers.</span><span class="sklg">Its slowest<i></i>Its best</span><button class="btn" onclick="skCsv()" title="Download CSV">⤓ CSV</button></div>
 <div class="skt"><table><thead><tr><th class="c0 so" onclick="QC.sk.sort=='n'?QC.sk.dir*=-1:(QC.sk.sort='n',QC.sk.dir=1);R()">${st.sort=='n'?(st.dir<0?'↓ ':'↑ '):''}SKU<small>${nf(list.length)} SKUs</small></th>${sh('t','Total','avg / '+(g=='m'?'mo':'wk'))}<th style="text-align:center">Per-day trend<small>&nbsp;</small></th>${sh('l','Latest','vs prev '+(g=='m'?'mo':'wk'))}${sh('t','Revenue tier','rank by value')}${sh('s','Status','')}
 ${cols.map(k=>{const[a,b]=skLab(k,g);return`<th class="${part(k)?'skp':''}">${a}<small>${part(k)?'partial · '+el(k)+'d':b}</small></th>`}).join('')}</tr></thead><tbody>`;
-for(const o of shown){const x=L[o.i],mx=Math.max(...o.pd,1e-9),c=SKC[o.s];
+for(const o of shown){const x=L[o.i],nz=o.pd.filter(v=>v>0),mx=Math.max(...nz,1e-9),mn=nz.length?Math.min(...nz):0,c=SKC[o.s];
 h+=`<tr class="rw" onclick="QC.sk.open=QC.sk.open===${o.i}?null:${o.i};R()"><td class="c0"><div class="nm" title="${esc(x[1])}">${esc(x[1])}</div><div class="mt"><i style="background:${QCC[x[0]]}"></i>${x[0]}${x[2]?' · '+esc(x[2]):''}</div></td>
 <td><b>${skK(o.tot,U)}</b><small style="display:block;color:var(--mu)">${skK(o.tot/win.length,U)} / ${g=='m'?'mo':'wk'}</small></td><td style="text-align:center">${skSpark(o.pd)}</td>
 <td class="lt ${o.lc>0?'up':o.lc<0?'dn':''}">${o.lc==null?'—':o.lc==Infinity?'new':(o.lc>0?'▲ ':'▼ ')+skPct(o.lc).replace(/^[+−]/,'')}</td>
 <td style="text-align:center">${o.tot>0?`<span class="sktr ${o.tier==1?'t1':''}">Tier ${o.tier}</span><small style="display:block;color:var(--mu);margin-top:2px">#${o.rank} of ${ranked}</small>`:'—'}</td>
-<td style="text-align:left"><span class="skst" style="color:${c[0]};background:${c[1]}">${c[2]} ${o.s}</span></td>
-${cols.map(k=>{const j=win.indexOf(k),v=C.mv(o.m[k]),pd=o.pd[j],pk2=C.all[C.all.indexOf(k)-1],pv=pk2?C.mv(o.m[pk2])/el(pk2):null,ch=pv?pd/pv-1:null;
-return v?`<td class="hc ${part(k)?'skp':''}" data-i="${o.i}" data-k="${k}" style="background-color:rgba(5,150,105,${(.05+.5*pd/mx).toFixed(3)})"><b>${skK(v,U)}</b><small class="${ch>0?'up':ch<0?'dn':''}">${ch==null?(pv===0||pv==null?'new':''):skPct(ch)}</small></td>`:`<td class="hc" style="color:var(--mu)">–</td>`}).join('')}</tr>`;
+<td style="text-align:left"><span class="skst s-${o.s}">${c[2]} ${o.s}</span></td>
+${cols.map(k=>{const j=win.indexOf(k),v=C.mv(o.m[k]),pd=o.pd[j],pk2=C.all[C.all.indexOf(k)-1],pv=pk2?C.mv(o.m[pk2])/el(pk2):null,ch=pv?pd/pv-1:null,t=mx>mn?(pd-mn)/(mx-mn):1;
+return v?`<td class="hc ${part(k)?'skp':''}" data-i="${o.i}" data-k="${k}" style="--h:${Math.round(t*135)};--e:${Math.abs(2*t-1).toFixed(2)}"><b>${skK(v,U)}</b><small>${ch==null?(pv===0||pv==null?'new':''):(ch>0?'▲ ':ch<0?'▼ ':'')+skPct(ch).replace(/^[+−]/,'')}</small></td>`:`<td class="hc nil">–</td>`}).join('')}</tr>`;
 if(st.open===o.i)h+=`<tr class="dd"><td colspan="${6+cols.length}" style="position:sticky;left:0">${skDrill(D,C,o)}</td></tr>`}
 h+=`</tbody></table>${shown.length?'':'<div class="stempty" style="padding:30px"><b>No SKU matches</b>Change the filters or clear the search.</div>'}</div>
 <div class="skpg">Rows per page <select onchange="QC.sk.ps=+this.value;QC.sk.pg=0;R()">${[25,50,100].map(n=>`<option ${n==st.ps?'selected':''}>${n}</option>`).join('')}</select><span>${list.length?st.pg*st.ps+1:0}–${Math.min(list.length,(st.pg+1)*st.ps)} of ${list.length}</span><button aria-label="First page" ${st.pg?'':'disabled'} onclick="QC.sk.pg=0;R()">«</button><button aria-label="Previous page" ${st.pg?'':'disabled'} onclick="QC.sk.pg--;R()">‹</button><span>Page ${st.pg+1} of ${pages}</span><button aria-label="Next page" ${st.pg<pages-1?'':'disabled'} onclick="QC.sk.pg++;R()">›</button><button aria-label="Last page" ${st.pg<pages-1?'':'disabled'} onclick="QC.sk.pg=${pages-1};R()">»</button></div>
-<div class="kl" style="margin-top:10px;line-height:1.6"><b>How to read this.</b> Revenue tier: Tier 1 SKUs make the first 50% of ${U?'units':'sales'} in this view, Tier 2 the next 30%, Tier 3 the rest. Status compares the last two ${unit}s with the two before, per day: Growing is more than 15% up, Declining more than 15% down, New started selling in the last two ${unit}s, Dormant sold nothing in the last two. Cell colour shows each SKU's pace per day against its own best ${unit}, so a partial ${unit} is coloured fairly.</div></div>`;
+<div class="kl" style="margin-top:10px;line-height:1.6"><b>How to read this.</b> Revenue tier: Tier 1 SKUs make the first 50% of ${U?'units':'sales'} in this view, Tier 2 the next 30%, Tier 3 the rest. Status compares the last two ${unit}s with the two before, per day: Growing is more than 15% up, Declining more than 15% down, New started selling in the last two ${unit}s, Dormant sold nothing in the last two. Cell colour runs from each SKU's slowest ${unit} (red) through amber to its best (green), measured per day, so a partial ${unit} is coloured fairly.</div></div>`;
 return h}
 
 function skDrill(D,C,o){const{L,win,el,mv,U,pTot}=C,x=L[o.i],g=C.st.g,rows=[...win].reverse().map(k=>{const r=o.m[k];return[k,r]}).filter(([,r])=>r);
@@ -1111,7 +1135,7 @@ function qcCity(D,w){const PC=p=>QCC[p]||'#64748B',h2=(t,s='')=>`<div class="h2"
 if(w=='top')return cp.length?`<div class="card" style="margin-top:14px"><div class="ct">Top 15 cities by platform <span class="kl">₹ at MRP · last 30 days</span></div>${aBarC(top,QCP.map(p=>({n:p,c:PC(p),v:top.map(cc=>g(cc,p))})),inr)}</div>`:'';
 let h='';if(D.availCity){const ac=D.availCity,cs=[...new Set(ac.map(r=>r[1]))].slice(0,12);h+=h2('Availability % in top cities','latest week · share of pincode checks in stock')+table(['City',...QCP],cs.map(cc=>[esc(cc),...QCP.map(p=>{const r=ac.find(x=>x[0]==p&&x[1]==cc);return r?qcPill(qcPct(r[2]),r[2]<40?2:r[2]<70?1:0):'–'})]),[1,2,3],{f:'qc-city-availability',raw:cs.map(cc=>[cc,...QCP.map(p=>ac.find(x=>x[0]==p&&x[1]==cc)?.[2]??'')])})}
 if(cp.length){const t30=sum(cp,r=>r[3]);h+=h2('City × platform','last 30 days · top '+cp.length+' rows')+table(['City','Platform','Units sold','Sales (₹)','Share of total'],cp.map(r=>[esc(r[0]),esc(r[1]),nf(r[2]),inr(r[3]),(r[3]/t30*100).toFixed(1)+'%']),[2,3,4],{f:'qc-city-platform',raw:cp})}return h}
-function qcView(){const D=QC.d,c=qcCalc(),k=(l,v,d='')=>`<div class="card"><div class="kl">${l}</div><div class="kv">${v}</div>${d||'<span class="d">&nbsp;</span>'}</div>`,ch=(a,b)=>b?((a/b-1)*100):null,dl2=(v,s='')=>v==null?'':`<span class="d ${v<0?'dn':'up'}">${v<0?'▼':'▲'} ${Math.abs(v).toFixed(1)}%</span> <span class="kl">${s}</span>`,PC=p=>QCC[p]||'#64748B',h2=(t,s='')=>`<div class="h2">${t}${s?` <span class="kl">${s}</span>`:''}</div>`,crd=(t,s,b)=>`<div class="card"><div class="ct">${t}${s?` <span class="kl">${s}</span>`:''}</div>${b}</div>`,pf=(k2,ps)=>`<span class="tg" style="margin-left:8px">${['All',...ps].map(p=>`<span class="${(QC[k2]||'All')==p?'on':''}" onclick="QC['${k2}']='${p}';R()">${p}</span>`).join('')}</span>`,pfOk=(k2,p)=>(QC[k2]||'All')=='All'||QC[k2]==p,days=e=>Math.round((new Date(e+'T23:59:59')-new Date((qcIso(D.asOf)||QC.asOf)+'T23:59:59'))/864e5);
+function qcView(){skCss();const D=QC.d,c=qcCalc(),k=(l,v,d='')=>`<div class="card"><div class="kl">${l}</div><div class="kv">${v}</div>${d||'<span class="d">&nbsp;</span>'}</div>`,ch=(a,b)=>b?((a/b-1)*100):null,dl2=(v,s='')=>v==null?'':`<span class="d ${v<0?'dn':'up'}">${v<0?'▼':'▲'} ${Math.abs(v).toFixed(1)}%</span> <span class="kl">${s}</span>`,PC=p=>QCC[p]||'#64748B',h2=(t,s='')=>`<div class="h2">${t}${s?` <span class="kl">${s}</span>`:''}</div>`,crd=(t,s,b)=>`<div class="card"><div class="ct">${t}${s?` <span class="kl">${s}</span>`:''}</div>${b}</div>`,pf=(k2,ps)=>`<span class="tg" style="margin-left:8px">${['All',...ps].map(p=>`<span class="${(QC[k2]||'All')==p?'on':''}" onclick="QC['${k2}']='${p}';R()">${p}</span>`).join('')}</span>`,pfOk=(k2,p)=>(QC[k2]||'All')=='All'||QC[k2]==p,days=e=>Math.round((new Date(e+'T23:59:59')-new Date((qcIso(D.asOf)||QC.asOf)+'T23:59:59'))/864e5);
 const tabs=[['ov','Overview'],['sl','Sales'],['st','Stock'],['po','Purchase orders'],['sh','Shelf & price'],['se','Search'],['ad','Blinkit Ads'],['mk','Market']].filter(([x])=>x=='ov'||x=='sl'||(x=='st'&&(D.skuStock||D.stock))||(x=='po'&&D.po)||(x=='sh'&&D.avail)||(x=='se'&&(D.sos||D.rank))||(x=='ad'&&D.ads)||(x=='mk'&&(D.market||D.shelf)));if(!tabs.some(t=>t[0]==QC.tab))QC.tab='ov';
 let h=`<div class="tg" style="margin-bottom:14px;max-width:100%;overflow-x:auto;white-space:nowrap">${tabs.map(([x,l])=>`<span class="${QC.tab==x?'on':''}" onclick="QC.tab='${x}';R()">${l}</span>`).join('')}</div>`;
 const fl=c.full?c.full[0]:'',T=QC.tab,dt=D.dataTill;
