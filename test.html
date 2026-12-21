@@ -201,7 +201,7 @@ body.aifs #aiF{display:none}
 html[data-theme=dark]{--bg:color-mix(in srgb,var(--ac) 9%,#06080E);--card:color-mix(in srgb,var(--ac) 5%,#0D1119);--sub:color-mix(in srgb,var(--ac) 7%,#121722);--bd:color-mix(in srgb,var(--ac) 10%,#1A2130);--bd2:color-mix(in srgb,var(--ac) 14%,#27303F);--soft:rgba(var(--acr),.12);--sbg:color-mix(in srgb,var(--ac) 6%,rgba(14,18,27,.82));--mu:#8D97AA;--tx:#E8ECF3}
 body{background:radial-gradient(1100px 620px at -5% -10%,rgba(var(--acr),.16),transparent 62%),radial-gradient(900px 700px at 105% 110%,rgba(var(--acr),.11),transparent 60%),var(--bg);background-attachment:fixed}
 html[data-theme=dark] body{background:radial-gradient(1000px 640px at -5% -10%,rgba(var(--acr),.22),transparent 60%),radial-gradient(900px 700px at 105% 110%,rgba(var(--acr),.14),transparent 60%),var(--bg)}
-.card{border-radius:var(--rad);background:color-mix(in srgb,var(--card) 88%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px -12px rgba(15,23,42,.10)}
+.card{border-radius:var(--rad);background:color-mix(in srgb,var(--card) 88%,transparent);box-shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px -12px rgba(15,23,42,.10)}
 html[data-theme=dark] .card{box-shadow:0 1px 0 rgba(255,255,255,.03) inset,0 10px 30px -14px rgba(0,0,0,.6)}
 /* sidebar: a floating glass panel in the theme colour */
 #sb{background:var(--sbg);color:var(--mu);border-right:1px solid var(--bd);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3)}
@@ -235,41 +235,34 @@ html[data-theme=dark] #gemp{box-shadow:0 24px 60px -16px rgba(0,0,0,.8)}
 @keyframes ngIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 #ct.enter>*{animation:ngIn .45s cubic-bezier(.2,.75,.2,1) both}
 #ct.enter>*:nth-child(2){animation-delay:.04s}#ct.enter>*:nth-child(3){animation-delay:.08s}#ct.enter>*:nth-child(4){animation-delay:.12s}#ct.enter>*:nth-child(5){animation-delay:.16s}#ct.enter>*:nth-child(n+6){animation-delay:.2s}
-html.tht,html.tht *{transition:background-color .35s ease,border-color .35s ease,color .25s ease,box-shadow .35s ease!important}
+html.tht #ngbg,html.tht .card,html.tht #sb,html.tht #hd,html.tht #fb,html.tht .btn,html.tht .it,html.tht .skseg button,html.tht .sksw button{transition:background-color .35s ease,border-color .35s ease,color .25s ease!important}
 .it.cur:not(.a){color:var(--tx)}.pfh{color:var(--mu)}.pfh a{color:var(--ac)}.pfn .pt.on{box-shadow:0 0 0 1.5px var(--card),0 0 0 3px var(--ac)}
 
 
 /* ===== v2: stronger glass + motion ===== */
-@property --ac{syntax:'<color>';inherits:true;initial-value:#059669}
-@property --acd{syntax:'<color>';inherits:true;initial-value:#047857}
-@property --acl{syntax:'<color>';inherits:true;initial-value:#34D399}
-html{transition:--ac .6s ease,--acd .6s ease,--acl .6s ease}
 /* living background: soft drifting colour blobs give the glass something to blur */
-#ngbg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:var(--bg)}
-#ngbg i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;will-change:transform}
-#ngbg i:nth-child(1){width:46vw;height:46vw;left:-10vw;top:-14vw;background:color-mix(in srgb,var(--ac) 45%,transparent);animation:ngB1 26s ease-in-out infinite alternate}
-#ngbg i:nth-child(2){width:38vw;height:38vw;right:-8vw;top:18vh;background:color-mix(in oklab,var(--acl) 40%,#a5b4fc 25%);animation:ngB2 32s ease-in-out infinite alternate}
-#ngbg i:nth-child(3){width:42vw;height:42vw;left:30vw;bottom:-22vw;background:color-mix(in oklab,var(--ac) 30%,#f9a8d4 22%);animation:ngB3 38s ease-in-out infinite alternate}
-html[data-theme=dark] #ngbg i{opacity:.32}
-@keyframes ngB1{to{transform:translate(12vw,10vh) scale(1.15)}}@keyframes ngB2{to{transform:translate(-14vw,14vh) scale(.9)}}@keyframes ngB3{to{transform:translate(-10vw,-12vh) scale(1.1)}}
+#ngbg{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(48vw 48vw at 6% 4%,color-mix(in srgb,var(--ac) 26%,transparent),transparent 70%),radial-gradient(40vw 40vw at 96% 38%,color-mix(in oklab,var(--acl) 22%,rgba(165,180,252,.22)),transparent 70%),radial-gradient(46vw 46vw at 52% 108%,color-mix(in oklab,var(--ac) 16%,rgba(249,168,212,.18)),transparent 70%),var(--bg)}
+#ngbg i{display:none}
+#ngbg{transform:translateZ(0);contain:strict}
+html[data-theme=dark] #ngbg{background:radial-gradient(48vw 48vw at 6% 4%,color-mix(in srgb,var(--ac) 20%,transparent),transparent 70%),radial-gradient(40vw 40vw at 96% 38%,color-mix(in srgb,var(--acl) 10%,transparent),transparent 70%),radial-gradient(46vw 46vw at 52% 108%,color-mix(in srgb,var(--ac) 12%,transparent),transparent 70%),var(--bg)}
 body{background:transparent!important}
 /* glass surfaces */
 .card,#hd,#fb,#sb,#gemp,.skt thead th{--gl:rgba(255,255,255,.55)}
-.card{background:linear-gradient(145deg,rgba(255,255,255,.78),rgba(255,255,255,.5));border:1px solid rgba(255,255,255,.75);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 1px 2px rgba(15,23,42,.04),0 12px 32px -16px color-mix(in srgb,var(--ac) 30%,rgba(15,23,42,.25))}
+.card{background:linear-gradient(145deg,rgba(255,255,255,.78),rgba(255,255,255,.5));border:1px solid rgba(255,255,255,.75);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 1px 2px rgba(15,23,42,.04),0 12px 32px -16px color-mix(in srgb,var(--ac) 30%,rgba(15,23,42,.25))}
 html[data-theme=dark] .card{background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.025));border-color:rgba(255,255,255,.09);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 14px 36px -18px rgba(0,0,0,.8)}
-#hd,#fb{background:color-mix(in srgb,var(--card) 55%,transparent)!important;-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);border-bottom-color:color-mix(in srgb,var(--bd) 70%,transparent)}
-#sb{background:linear-gradient(170deg,color-mix(in srgb,var(--card) 70%,transparent),color-mix(in srgb,var(--card) 45%,transparent));border-color:rgba(255,255,255,.7);-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 16px 40px -18px color-mix(in srgb,var(--ac) 35%,rgba(15,23,42,.3))}
+#hd,#fb{background:color-mix(in srgb,var(--card) 72%,transparent)!important;-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom-color:color-mix(in srgb,var(--bd) 70%,transparent)}
+#sb{background:linear-gradient(170deg,color-mix(in srgb,var(--card) 70%,transparent),color-mix(in srgb,var(--card) 45%,transparent));border-color:rgba(255,255,255,.7);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 16px 40px -18px color-mix(in srgb,var(--ac) 35%,rgba(15,23,42,.3))}
 html[data-theme=dark] #sb{border-color:rgba(255,255,255,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 16px 40px -18px rgba(0,0,0,.8)}
-.btn{background:color-mix(in srgb,var(--card) 65%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.btn{background:color-mix(in srgb,var(--card) 70%,transparent)}
 /* motion: entrance (stronger, staggers cards too) */
-@keyframes ngIn{from{opacity:0;transform:translateY(18px) scale(.985);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
-#ct.enter>*{animation:ngIn .6s cubic-bezier(.16,1,.3,1) both}
+@keyframes ngIn{from{opacity:0;transform:translate3d(0,16px,0)}to{opacity:1;transform:none}}
+#ct.enter>*{animation:ngIn .45s cubic-bezier(.16,1,.3,1) both}
 #ct.enter>*:nth-child(2){animation-delay:.06s}#ct.enter>*:nth-child(3){animation-delay:.12s}#ct.enter>*:nth-child(4){animation-delay:.18s}#ct.enter>*:nth-child(5){animation-delay:.24s}#ct.enter>*:nth-child(n+6){animation-delay:.3s}
-#ct.enter .k>.card{animation:ngIn .6s cubic-bezier(.16,1,.3,1) both}
+#ct.enter .k>.card{animation:ngIn .45s cubic-bezier(.16,1,.3,1) both}
 #ct.enter .k>.card:nth-child(2){animation-delay:.07s}#ct.enter .k>.card:nth-child(3){animation-delay:.14s}#ct.enter .k>.card:nth-child(4){animation-delay:.21s}#ct.enter .k>.card:nth-child(5){animation-delay:.28s}#ct.enter .k>.card:nth-child(n+6){animation-delay:.35s}
 /* motion: responses to the user */
-.k .card{transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s,border-color .25s}
-.k .card:hover{transform:translateY(-3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 18px 40px -16px color-mix(in srgb,var(--ac) 45%,transparent)}
+.k .card{transition:transform .2s cubic-bezier(.16,1,.3,1)}
+.k .card:hover{transform:translateY(-3px)}
 .btn,.it,.skseg button,.sksw button,.skchip,.gemb,.thb{transition:transform .15s ease,background-color .2s,color .2s,box-shadow .25s,border-color .2s}
 .btn:active,.skseg button:active,.sksw button:active,.skchip:active,.gemb:active,.thb:active{transform:scale(.96)}
 .gemb:hover i{animation:ngSpin 1.2s linear infinite}@keyframes ngSpin{to{transform:rotate(1turn)}}
