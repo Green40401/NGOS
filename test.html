@@ -211,7 +211,7 @@ html[data-theme=dark] .card{box-shadow:0 1px 0 rgba(255,255,255,.03) inset,0 10p
 .gl{color:var(--mu);opacity:.85}.gl a{color:var(--ac)}
 .it{color:color-mix(in srgb,var(--tx) 78%,transparent);transition:background .2s,color .2s,box-shadow .25s}
 .it:hover{background:rgba(var(--acr),.08);color:var(--tx)}
-.it.a{background:var(--ac);color:var(--aco);box-shadow:0 8px 18px -8px rgba(var(--acr),.75)}.it.a:before{display:none}.it.a .ic{color:var(--aco)!important}
+.it.a{background:var(--ac);color:var(--aco);box-shadow:0 8px 18px -8px color-mix(in srgb,var(--ac) 75%,transparent)}.it.a:before{display:none}.it.a .ic{color:var(--aco)!important}
 .it.grp.cur{color:var(--tx)}.sub{border-left-color:var(--bd)}
 .pt.on{box-shadow:0 0 0 2px var(--card),0 0 0 3.5px var(--ac)}
 .nb{border-top-color:var(--bd)}.sbu{color:var(--tx)}.sbu small{color:var(--mu)}.sbu .av{background:var(--ac);color:var(--aco)}
@@ -237,9 +237,52 @@ html[data-theme=dark] #gemp{box-shadow:0 24px 60px -16px rgba(0,0,0,.8)}
 #ct.enter>*:nth-child(2){animation-delay:.04s}#ct.enter>*:nth-child(3){animation-delay:.08s}#ct.enter>*:nth-child(4){animation-delay:.12s}#ct.enter>*:nth-child(5){animation-delay:.16s}#ct.enter>*:nth-child(n+6){animation-delay:.2s}
 html.tht,html.tht *{transition:background-color .35s ease,border-color .35s ease,color .25s ease,box-shadow .35s ease!important}
 .it.cur:not(.a){color:var(--tx)}.pfh{color:var(--mu)}.pfh a{color:var(--ac)}.pfn .pt.on{box-shadow:0 0 0 1.5px var(--card),0 0 0 3px var(--ac)}
-@media(prefers-reduced-motion:reduce){#ct.enter>*,#gemp{animation:none}html.tht,html.tht *{transition:none!important}}
+
+
+/* ===== v2: stronger glass + motion ===== */
+@property --ac{syntax:'<color>';inherits:true;initial-value:#059669}
+@property --acd{syntax:'<color>';inherits:true;initial-value:#047857}
+@property --acl{syntax:'<color>';inherits:true;initial-value:#34D399}
+html{transition:--ac .6s ease,--acd .6s ease,--acl .6s ease}
+/* living background: soft drifting colour blobs give the glass something to blur */
+#ngbg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:var(--bg)}
+#ngbg i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;will-change:transform}
+#ngbg i:nth-child(1){width:46vw;height:46vw;left:-10vw;top:-14vw;background:color-mix(in srgb,var(--ac) 45%,transparent);animation:ngB1 26s ease-in-out infinite alternate}
+#ngbg i:nth-child(2){width:38vw;height:38vw;right:-8vw;top:18vh;background:color-mix(in oklab,var(--acl) 40%,#a5b4fc 25%);animation:ngB2 32s ease-in-out infinite alternate}
+#ngbg i:nth-child(3){width:42vw;height:42vw;left:30vw;bottom:-22vw;background:color-mix(in oklab,var(--ac) 30%,#f9a8d4 22%);animation:ngB3 38s ease-in-out infinite alternate}
+html[data-theme=dark] #ngbg i{opacity:.32}
+@keyframes ngB1{to{transform:translate(12vw,10vh) scale(1.15)}}@keyframes ngB2{to{transform:translate(-14vw,14vh) scale(.9)}}@keyframes ngB3{to{transform:translate(-10vw,-12vh) scale(1.1)}}
+body{background:transparent!important}
+/* glass surfaces */
+.card,#hd,#fb,#sb,#gemp,.skt thead th{--gl:rgba(255,255,255,.55)}
+.card{background:linear-gradient(145deg,rgba(255,255,255,.78),rgba(255,255,255,.5));border:1px solid rgba(255,255,255,.75);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 1px 2px rgba(15,23,42,.04),0 12px 32px -16px color-mix(in srgb,var(--ac) 30%,rgba(15,23,42,.25))}
+html[data-theme=dark] .card{background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.025));border-color:rgba(255,255,255,.09);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 14px 36px -18px rgba(0,0,0,.8)}
+#hd,#fb{background:color-mix(in srgb,var(--card) 55%,transparent)!important;-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);border-bottom-color:color-mix(in srgb,var(--bd) 70%,transparent)}
+#sb{background:linear-gradient(170deg,color-mix(in srgb,var(--card) 70%,transparent),color-mix(in srgb,var(--card) 45%,transparent));border-color:rgba(255,255,255,.7);-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 16px 40px -18px color-mix(in srgb,var(--ac) 35%,rgba(15,23,42,.3))}
+html[data-theme=dark] #sb{border-color:rgba(255,255,255,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 16px 40px -18px rgba(0,0,0,.8)}
+.btn{background:color-mix(in srgb,var(--card) 65%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+/* motion: entrance (stronger, staggers cards too) */
+@keyframes ngIn{from{opacity:0;transform:translateY(18px) scale(.985);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+#ct.enter>*{animation:ngIn .6s cubic-bezier(.16,1,.3,1) both}
+#ct.enter>*:nth-child(2){animation-delay:.06s}#ct.enter>*:nth-child(3){animation-delay:.12s}#ct.enter>*:nth-child(4){animation-delay:.18s}#ct.enter>*:nth-child(5){animation-delay:.24s}#ct.enter>*:nth-child(n+6){animation-delay:.3s}
+#ct.enter .k>.card{animation:ngIn .6s cubic-bezier(.16,1,.3,1) both}
+#ct.enter .k>.card:nth-child(2){animation-delay:.07s}#ct.enter .k>.card:nth-child(3){animation-delay:.14s}#ct.enter .k>.card:nth-child(4){animation-delay:.21s}#ct.enter .k>.card:nth-child(5){animation-delay:.28s}#ct.enter .k>.card:nth-child(n+6){animation-delay:.35s}
+/* motion: responses to the user */
+.k .card{transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s,border-color .25s}
+.k .card:hover{transform:translateY(-3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 18px 40px -16px color-mix(in srgb,var(--ac) 45%,transparent)}
+.btn,.it,.skseg button,.sksw button,.skchip,.gemb,.thb{transition:transform .15s ease,background-color .2s,color .2s,box-shadow .25s,border-color .2s}
+.btn:active,.skseg button:active,.sksw button:active,.skchip:active,.gemb:active,.thb:active{transform:scale(.96)}
+.gemb:hover i{animation:ngSpin 1.2s linear infinite}@keyframes ngSpin{to{transform:rotate(1turn)}}
+.it:hover:not(.a){transform:translateX(3px)}
+.it.a{animation:ngPill .45s cubic-bezier(.16,1,.3,1)}@keyframes ngPill{from{transform:scale(.94);box-shadow:0 0 0 0 color-mix(in srgb,var(--ac) 60%,transparent)}to{transform:none}}
+.it.a{box-shadow:0 8px 20px -8px color-mix(in srgb,var(--ac) 80%,transparent)}
+#hd,#fb,#ct{transition:padding .25s}
+#sb{transition:width .35s cubic-bezier(.16,1,.3,1),transform .3s cubic-bezier(.16,1,.3,1),background-color .4s}
+#gemp .gg button.on i{animation:ngPop .4s cubic-bezier(.16,1,.3,1)}@keyframes ngPop{from{transform:scale(.6)}50%{transform:scale(1.25)}to{transform:none}}
+/* reduced motion: keep fades, drop movement */
+@media(prefers-reduced-motion:reduce){#ngbg i{animation:none}@keyframes ngIn{from{opacity:0}to{opacity:1}}.k .card:hover,.it:hover:not(.a){transform:none}.it.a{animation:none}}
 </style></head><body>
-<aside id="sb"><div class="brand"><img class="logo" src="data:image/webp;base64,UklGRtIEAABXRUJQVlA4IMYEAADwFwCdASpgAGAAPj0cjEQiIaGUCq1UIAPEsgBqCLZ/QNOs59+S/sd17+07u4ebsWnEfkf2AP1T/t3UA8wH7C/q77qvoK/x3qAf0D/AdZN6Dflu+yv+0/pO5pv2AV1++vKB4E6SCZr42fqDUQDTZuLVkKzamUinv9OhZKYgCO5InadaXUafb4jBqUe5Hk72ad+5h5fSEYqjTjnwCl6+Pss4BupFH8VrdSa+dCpy7K28AqLDNXl9DoLgkDOjmWcBOeeqexrI9lM/gAD+6a33rSD0dD+8zfu7n3dz7DxA0Ymohzj0KNFlMKWygvwgyLcIi62SH8veXc18oD3ST8sameF3vk+9eDW4xrPuSc5VyYfODnRq1FTlDzr7xp/tMpXEBJr2LLFBl7Y7UOJhIoo6mXzsKsDk85e6TN1GT5Ei61737t2I8f48vMwn5/9Q0N3TTqaU8Z8Vb3e6CVmAsEPGhouhJ+CmKkEwU7gngm1OiDAwucXTjDD6KHSrQ7pTN5mdw4WagA2EFWkEpv8RwefBa2usR9197G09RCkmgbFPibEytEg20dwgW70VlYAGL+yw3D8rKxmNmdQ+agIVWq3t5oJeO48JYw5j0VCGaf42QGxuewpIZboX9Kf640I9Rs1kijUOtHVuepjHvhI9wZrqH1eOha8SE9Gd6x/lXuLYsiN3/oXXixKc3t+NCwBR4BuUVMjC28Gv3Ds1CAaQ35kop2MMW39RJNSKVNggXer87ICizSc8qmb+fJ7cd5LtD1qxCgc7TPmm5/Lz6PLDXrPti2RX9Im9SEVsaM7nfysYPA2sP+hvK99DIKy9ZBqIPNhjQAlResockkQ6yn1oHG+myIgZnXPqkOplmRoc0wwk27DZCUZtHS32X5lVmAO51YfgHrvrBUopCHMUOtAhZ4avQak57FkCTEnH42oC/zJpr2NCEH/yrao2F+OjPCHFCw6U64Uh+fTZ82o2Ix9x7JEk1ZWmnL86JdfgxuzkD7GFK1VZOplDH+MRc6aJaw8Pgg6G8eQK4iPC9UArt2hp1ZvzPzsgs2flnaNRk6xUEUc6fk34NglOwVl6qUOzu79vwz5BnBVvxyb7Zpn+EfGUVrSwlg8H49bhNgEMnnnM4PAmP/pq0HB3/yDJ9XfN6XVOwV0yo+H13HNJcOsfkwc/Z0BHa2Gq1D0jMohAvuZEGWH8UrHOmozdUZDkRr3BAH6cagyvNRwdfYd2N0Ss6FO4LGfvzrtTI6lutfDnl9bYlf2m0mGoZf9L8qTfh9g04h+RY8lpCtQBfS9qNwuca7971Uoqg4o9USJIzhZEghRjwBwWg7fT42Sj/HCFOpsfgDk9bXeRrflQdS/XNGrozizMK63IzWe/4PbbnUDv/8kSHXm59KnXzmFIsfvyS9y+7aBa20SvUHS8jLh6v8OHZ/mMm+dEQixQrK1g9SevEdJavn1aU0lH/inSKOk3xbzhj7wXojzZjDGn9v47bGTyTjAvsE/2R/G+wwsIgT7Uo+mbmuSYkR7jOa/si3uKqlTdoTyeRuJlauvEaehNWq2k0kmJiWPpSC+OyGBNi47EVJjpyIyyohDQp/gRysZvN7EdMtNFC6086FwaH3y2ubUj888scVeK2G4ZxA9wAAAA" alt="Nurturing Green"><div><b>Nurturing Green</b><small>Operating System</small></div><button class="sbt" onclick="sbCol()" aria-label="Collapse sidebar" title="Collapse sidebar"></button></div><div class="nav" id="nav"></div></aside>
+<div id="ngbg" aria-hidden="true"><i></i><i></i><i></i></div><aside id="sb"><div class="brand"><img class="logo" src="data:image/webp;base64,UklGRtIEAABXRUJQVlA4IMYEAADwFwCdASpgAGAAPj0cjEQiIaGUCq1UIAPEsgBqCLZ/QNOs59+S/sd17+07u4ebsWnEfkf2AP1T/t3UA8wH7C/q77qvoK/x3qAf0D/AdZN6Dflu+yv+0/pO5pv2AV1++vKB4E6SCZr42fqDUQDTZuLVkKzamUinv9OhZKYgCO5InadaXUafb4jBqUe5Hk72ad+5h5fSEYqjTjnwCl6+Pss4BupFH8VrdSa+dCpy7K28AqLDNXl9DoLgkDOjmWcBOeeqexrI9lM/gAD+6a33rSD0dD+8zfu7n3dz7DxA0Ymohzj0KNFlMKWygvwgyLcIi62SH8veXc18oD3ST8sameF3vk+9eDW4xrPuSc5VyYfODnRq1FTlDzr7xp/tMpXEBJr2LLFBl7Y7UOJhIoo6mXzsKsDk85e6TN1GT5Ei61737t2I8f48vMwn5/9Q0N3TTqaU8Z8Vb3e6CVmAsEPGhouhJ+CmKkEwU7gngm1OiDAwucXTjDD6KHSrQ7pTN5mdw4WagA2EFWkEpv8RwefBa2usR9197G09RCkmgbFPibEytEg20dwgW70VlYAGL+yw3D8rKxmNmdQ+agIVWq3t5oJeO48JYw5j0VCGaf42QGxuewpIZboX9Kf640I9Rs1kijUOtHVuepjHvhI9wZrqH1eOha8SE9Gd6x/lXuLYsiN3/oXXixKc3t+NCwBR4BuUVMjC28Gv3Ds1CAaQ35kop2MMW39RJNSKVNggXer87ICizSc8qmb+fJ7cd5LtD1qxCgc7TPmm5/Lz6PLDXrPti2RX9Im9SEVsaM7nfysYPA2sP+hvK99DIKy9ZBqIPNhjQAlResockkQ6yn1oHG+myIgZnXPqkOplmRoc0wwk27DZCUZtHS32X5lVmAO51YfgHrvrBUopCHMUOtAhZ4avQak57FkCTEnH42oC/zJpr2NCEH/yrao2F+OjPCHFCw6U64Uh+fTZ82o2Ix9x7JEk1ZWmnL86JdfgxuzkD7GFK1VZOplDH+MRc6aJaw8Pgg6G8eQK4iPC9UArt2hp1ZvzPzsgs2flnaNRk6xUEUc6fk34NglOwVl6qUOzu79vwz5BnBVvxyb7Zpn+EfGUVrSwlg8H49bhNgEMnnnM4PAmP/pq0HB3/yDJ9XfN6XVOwV0yo+H13HNJcOsfkwc/Z0BHa2Gq1D0jMohAvuZEGWH8UrHOmozdUZDkRr3BAH6cagyvNRwdfYd2N0Ss6FO4LGfvzrtTI6lutfDnl9bYlf2m0mGoZf9L8qTfh9g04h+RY8lpCtQBfS9qNwuca7971Uoqg4o9USJIzhZEghRjwBwWg7fT42Sj/HCFOpsfgDk9bXeRrflQdS/XNGrozizMK63IzWe/4PbbnUDv/8kSHXm59KnXzmFIsfvyS9y+7aBa20SvUHS8jLh6v8OHZ/mMm+dEQixQrK1g9SevEdJavn1aU0lH/inSKOk3xbzhj7wXojzZjDGn9v47bGTyTjAvsE/2R/G+wwsIgT7Uo+mbmuSYkR7jOa/si3uKqlTdoTyeRuJlauvEaehNWq2k0kmJiWPpSC+OyGBNi47EVJjpyIyyohDQp/gRysZvN7EdMtNFC6086FwaH3y2ubUj888scVeK2G4ZxA9wAAAA" alt="Nurturing Green"><div><b>Nurturing Green</b><small>Operating System</small></div><button class="sbt" onclick="sbCol()" aria-label="Collapse sidebar" title="Collapse sidebar"></button></div><div class="nav" id="nav"></div></aside>
 <div id="sbov" onclick="document.body.classList.remove('sbo')"></div><div id="mn"><header id="hd"></header><div id="fb"></div><div id="ct"></div></div>
 <div id="md" onclick="if(event.target==this)this.classList.remove('s')"><div id="mb"></div></div>
 <script>
