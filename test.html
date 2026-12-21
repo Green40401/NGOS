@@ -195,7 +195,50 @@ body.aifs #aiF{display:none}
  #aiF{right:12px;bottom:12px;padding-right:4px}#aiF span{display:none}#aiP{right:6px;bottom:6px;height:calc(100vh - 12px)}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}#ct{scroll-behavior:auto}}
-.mask{-webkit-text-security:disc;text-security:disc}</style></head><body>
+.mask{-webkit-text-security:disc;text-security:disc}
+/* ================= gem themes + motion (presentation only) ================= */
+:root{--acr:5,150,105;--acl:#34D399;--aco:#fff;--sbg:rgba(255,255,255,.78);--rad:14px;--bg:color-mix(in srgb,var(--ac) 4%,#F5F7FB);--sub:color-mix(in srgb,var(--ac) 4%,#F1F4F8);--soft:color-mix(in srgb,var(--ac) 9%,#fff)}
+html[data-theme=dark]{--bg:color-mix(in srgb,var(--ac) 9%,#06080E);--card:color-mix(in srgb,var(--ac) 5%,#0D1119);--sub:color-mix(in srgb,var(--ac) 7%,#121722);--bd:color-mix(in srgb,var(--ac) 10%,#1A2130);--bd2:color-mix(in srgb,var(--ac) 14%,#27303F);--soft:rgba(var(--acr),.12);--sbg:color-mix(in srgb,var(--ac) 6%,rgba(14,18,27,.82));--mu:#8D97AA;--tx:#E8ECF3}
+body{background:radial-gradient(1100px 620px at -5% -10%,rgba(var(--acr),.16),transparent 62%),radial-gradient(900px 700px at 105% 110%,rgba(var(--acr),.11),transparent 60%),var(--bg);background-attachment:fixed}
+html[data-theme=dark] body{background:radial-gradient(1000px 640px at -5% -10%,rgba(var(--acr),.22),transparent 60%),radial-gradient(900px 700px at 105% 110%,rgba(var(--acr),.14),transparent 60%),var(--bg)}
+.card{border-radius:var(--rad);background:color-mix(in srgb,var(--card) 88%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px -12px rgba(15,23,42,.10)}
+html[data-theme=dark] .card{box-shadow:0 1px 0 rgba(255,255,255,.03) inset,0 10px 30px -14px rgba(0,0,0,.6)}
+/* sidebar: a floating glass panel in the theme colour */
+#sb{background:var(--sbg);color:var(--mu);border-right:1px solid var(--bd);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3)}
+@media(min-width:900px){#sb{margin:10px 0 10px 10px;height:calc(100% - 20px);border:1px solid var(--bd);border-radius:18px;box-shadow:0 10px 30px -12px rgba(15,23,42,.14)}html[data-theme=dark] #sb{box-shadow:0 10px 34px -12px rgba(0,0,0,.7)}}
+.brand{color:var(--tx);border-bottom-color:var(--bd)}.brand small{color:var(--mu)}.logo{background:var(--ac);color:var(--aco)}
+.sbt{color:var(--mu)}.sbt:hover{background:var(--sub);color:var(--tx)}
+.gl{color:var(--mu);opacity:.85}.gl a{color:var(--ac)}
+.it{color:color-mix(in srgb,var(--tx) 78%,transparent);transition:background .2s,color .2s,box-shadow .25s}
+.it:hover{background:rgba(var(--acr),.08);color:var(--tx)}
+.it.a{background:var(--ac);color:var(--aco);box-shadow:0 8px 18px -8px rgba(var(--acr),.75)}.it.a:before{display:none}.it.a .ic{color:var(--aco)!important}
+.it.grp.cur{color:var(--tx)}.sub{border-left-color:var(--bd)}
+.pt.on{box-shadow:0 0 0 2px var(--card),0 0 0 3.5px var(--ac)}
+.nb{border-top-color:var(--bd)}.sbu{color:var(--tx)}.sbu small{color:var(--mu)}.sbu .av{background:var(--ac);color:var(--aco)}
+.sbo-out{border-color:var(--bd);background:var(--sub);color:var(--tx)}.sbo-out:hover{background:rgba(var(--acr),.12);color:var(--tx)}.sbo-out:focus-visible{outline-color:var(--ac)}
+.btn.p{background:var(--ac);border-color:var(--ac);color:var(--aco);box-shadow:0 6px 16px -8px rgba(var(--acr),.8)}
+/* theme picker */
+.gemb{width:32px;height:32px;border-radius:10px;border:1px solid var(--bd);background:var(--card);display:grid;place-items:center;cursor:pointer;flex:none;margin-left:6px}
+.gemb i{width:16px;height:16px;border-radius:50%;background:conic-gradient(#4C6EF5,#10B981,#E0287A,#F2711C,#8B5CF6,#22B8E8,#A3C93A,#0F9488,#4C6EF5);box-shadow:0 0 0 2px var(--card),0 0 0 3.5px var(--ac)}
+#gemp{position:fixed;z-index:90;width:330px;padding:14px;border-radius:16px;border:1px solid var(--bd);background:color-mix(in srgb,var(--card) 94%,transparent);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 24px 60px -20px rgba(15,23,42,.35);animation:gemIn .22s cubic-bezier(.2,.8,.2,1)}
+html[data-theme=dark] #gemp{box-shadow:0 24px 60px -16px rgba(0,0,0,.8)}
+#gemp h6{margin:4px 2px 8px;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);font-weight:600}
+#gemp .gg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}
+#gemp .gg button{display:flex;gap:9px;align-items:center;text-align:left;border:1px solid var(--bd);background:var(--sub);border-radius:10px;padding:7px 9px;cursor:pointer;color:var(--tx);font:inherit;font-size:12.5px;font-weight:600;transition:border-color .15s,transform .15s}
+#gemp .gg button:hover{border-color:var(--bd2);transform:translateY(-1px)}#gemp .gg button.on{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac) inset}
+#gemp .gg i{width:16px;height:16px;border-radius:50%;flex:none;box-shadow:0 0 0 2px var(--card),0 0 10px var(--g0)}
+#gemp .gg small{display:block;font-weight:400;color:var(--mu);font-size:11px}
+#gemp .gs{display:flex;gap:4px;padding:3px;border-radius:10px;background:var(--sub);margin-bottom:12px}
+#gemp .gs button{flex:1;border:0;background:none;color:var(--mu);font:inherit;font-size:12.5px;padding:6px;border-radius:8px;cursor:pointer}#gemp .gs button.on{background:var(--ac);color:var(--aco);font-weight:600}
+@keyframes gemIn{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:none}}
+/* motion: one orchestrated entrance when the page changes, smooth theme swaps */
+@keyframes ngIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#ct.enter>*{animation:ngIn .45s cubic-bezier(.2,.75,.2,1) both}
+#ct.enter>*:nth-child(2){animation-delay:.04s}#ct.enter>*:nth-child(3){animation-delay:.08s}#ct.enter>*:nth-child(4){animation-delay:.12s}#ct.enter>*:nth-child(5){animation-delay:.16s}#ct.enter>*:nth-child(n+6){animation-delay:.2s}
+html.tht,html.tht *{transition:background-color .35s ease,border-color .35s ease,color .25s ease,box-shadow .35s ease!important}
+.it.cur:not(.a){color:var(--tx)}.pfh{color:var(--mu)}.pfh a{color:var(--ac)}.pfn .pt.on{box-shadow:0 0 0 1.5px var(--card),0 0 0 3px var(--ac)}
+@media(prefers-reduced-motion:reduce){#ct.enter>*,#gemp{animation:none}html.tht,html.tht *{transition:none!important}}
+</style></head><body>
 <aside id="sb"><div class="brand"><img class="logo" src="data:image/webp;base64,UklGRtIEAABXRUJQVlA4IMYEAADwFwCdASpgAGAAPj0cjEQiIaGUCq1UIAPEsgBqCLZ/QNOs59+S/sd17+07u4ebsWnEfkf2AP1T/t3UA8wH7C/q77qvoK/x3qAf0D/AdZN6Dflu+yv+0/pO5pv2AV1++vKB4E6SCZr42fqDUQDTZuLVkKzamUinv9OhZKYgCO5InadaXUafb4jBqUe5Hk72ad+5h5fSEYqjTjnwCl6+Pss4BupFH8VrdSa+dCpy7K28AqLDNXl9DoLgkDOjmWcBOeeqexrI9lM/gAD+6a33rSD0dD+8zfu7n3dz7DxA0Ymohzj0KNFlMKWygvwgyLcIi62SH8veXc18oD3ST8sameF3vk+9eDW4xrPuSc5VyYfODnRq1FTlDzr7xp/tMpXEBJr2LLFBl7Y7UOJhIoo6mXzsKsDk85e6TN1GT5Ei61737t2I8f48vMwn5/9Q0N3TTqaU8Z8Vb3e6CVmAsEPGhouhJ+CmKkEwU7gngm1OiDAwucXTjDD6KHSrQ7pTN5mdw4WagA2EFWkEpv8RwefBa2usR9197G09RCkmgbFPibEytEg20dwgW70VlYAGL+yw3D8rKxmNmdQ+agIVWq3t5oJeO48JYw5j0VCGaf42QGxuewpIZboX9Kf640I9Rs1kijUOtHVuepjHvhI9wZrqH1eOha8SE9Gd6x/lXuLYsiN3/oXXixKc3t+NCwBR4BuUVMjC28Gv3Ds1CAaQ35kop2MMW39RJNSKVNggXer87ICizSc8qmb+fJ7cd5LtD1qxCgc7TPmm5/Lz6PLDXrPti2RX9Im9SEVsaM7nfysYPA2sP+hvK99DIKy9ZBqIPNhjQAlResockkQ6yn1oHG+myIgZnXPqkOplmRoc0wwk27DZCUZtHS32X5lVmAO51YfgHrvrBUopCHMUOtAhZ4avQak57FkCTEnH42oC/zJpr2NCEH/yrao2F+OjPCHFCw6U64Uh+fTZ82o2Ix9x7JEk1ZWmnL86JdfgxuzkD7GFK1VZOplDH+MRc6aJaw8Pgg6G8eQK4iPC9UArt2hp1ZvzPzsgs2flnaNRk6xUEUc6fk34NglOwVl6qUOzu79vwz5BnBVvxyb7Zpn+EfGUVrSwlg8H49bhNgEMnnnM4PAmP/pq0HB3/yDJ9XfN6XVOwV0yo+H13HNJcOsfkwc/Z0BHa2Gq1D0jMohAvuZEGWH8UrHOmozdUZDkRr3BAH6cagyvNRwdfYd2N0Ss6FO4LGfvzrtTI6lutfDnl9bYlf2m0mGoZf9L8qTfh9g04h+RY8lpCtQBfS9qNwuca7971Uoqg4o9USJIzhZEghRjwBwWg7fT42Sj/HCFOpsfgDk9bXeRrflQdS/XNGrozizMK63IzWe/4PbbnUDv/8kSHXm59KnXzmFIsfvyS9y+7aBa20SvUHS8jLh6v8OHZ/mMm+dEQixQrK1g9SevEdJavn1aU0lH/inSKOk3xbzhj7wXojzZjDGn9v47bGTyTjAvsE/2R/G+wwsIgT7Uo+mbmuSYkR7jOa/si3uKqlTdoTyeRuJlauvEaehNWq2k0kmJiWPpSC+OyGBNi47EVJjpyIyyohDQp/gRysZvN7EdMtNFC6086FwaH3y2ubUj888scVeK2G4ZxA9wAAAA" alt="Nurturing Green"><div><b>Nurturing Green</b><small>Operating System</small></div><button class="sbt" onclick="sbCol()" aria-label="Collapse sidebar" title="Collapse sidebar"></button></div><div class="nav" id="nav"></div></aside>
 <div id="sbov" onclick="document.body.classList.remove('sbo')"></div><div id="mn"><header id="hd"></header><div id="fb"></div><div id="ct"></div></div>
 <div id="md" onclick="if(event.target==this)this.classList.remove('s')"><div id="mb"></div></div>
@@ -1129,14 +1172,14 @@ function skCss(){if(document.getElementById('skcss'))return;const s=document.cre
 #sktip{position:fixed;z-index:80;pointer-events:none;background:#0F172A;color:#F8FAFC;border-radius:8px;padding:9px 11px;font-size:12px;line-height:1.55;box-shadow:0 8px 24px rgba(0,0,0,.25);display:none;min-width:170px}
 #sktip b{display:block;margin-bottom:3px;font-size:12.5px}#sktip span{color:#94A3B8}
 .sklg{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--mu)}.sklg i{display:inline-block;width:84px;height:8px;border-radius:4px;background:linear-gradient(90deg,hsl(0 72% 72%),hsl(45 85% 70%),hsl(135 55% 60%))}
-html .skseg button.on,html .sksw button.on,html .stpf button.on{background:#fff;color:#065F46;font-weight:600;box-shadow:0 0 0 1px rgba(5,150,105,.35),0 1px 2px rgba(15,26,22,.08)}
-[data-theme=dark] .skseg,[data-theme=dark] .sksw,[data-theme=dark] .stpf{background:#0C1311;box-shadow:inset 0 0 0 1px var(--bd)}
+html .skseg button.on,html .sksw button.on,html .stpf button.on{background:var(--card);color:var(--acd);font-weight:600;box-shadow:0 0 0 1px rgba(var(--acr),.4),0 1px 2px rgba(15,23,42,.08)}
+[data-theme=dark] .skseg,[data-theme=dark] .sksw,[data-theme=dark] .stpf{background:var(--sub);box-shadow:inset 0 0 0 1px var(--bd)}
 [data-theme=dark] .skseg button,[data-theme=dark] .sksw button,[data-theme=dark] .stpf button{color:#9FB2AB}
 [data-theme=dark] .skseg button:hover,[data-theme=dark] .sksw button:hover,[data-theme=dark] .stpf button:hover{color:#E5ECE9}
-[data-theme=dark] .skseg button.on,[data-theme=dark] .sksw button.on,[data-theme=dark] .stpf button.on{background:rgba(52,211,153,.14);color:#6EE7B7;box-shadow:inset 0 0 0 1px rgba(52,211,153,.38)}
+[data-theme=dark] .skseg button.on,[data-theme=dark] .sksw button.on,[data-theme=dark] .stpf button.on{background:rgba(var(--acr),.16);color:var(--acl);box-shadow:inset 0 0 0 1px rgba(var(--acr),.42)}
 .skseg button:focus-visible,.sksw button:focus-visible,.skchip:focus-visible,.skpg button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
-[data-theme=dark] .skbar select,[data-theme=dark] .skbar .skq,[data-theme=dark] .stcity>button{background:#0C1311;border-color:var(--bd2);color:var(--tx)}
-[data-theme=dark] .skchip{background:#0C1311}[data-theme=dark] .skchip.on{border-color:#34D399;box-shadow:0 0 0 1px #34D399 inset;background:rgba(52,211,153,.08)}
+[data-theme=dark] .skbar select,[data-theme=dark] .skbar .skq,[data-theme=dark] .stcity>button{background:var(--sub);border-color:var(--bd2);color:var(--tx)}
+[data-theme=dark] .skchip{background:var(--sub)}[data-theme=dark] .skchip.on{border-color:var(--acl);box-shadow:0 0 0 1px var(--acl) inset;background:rgba(var(--acr),.1)}
 .skst.s-Growing{color:#047857;background:rgba(5,150,105,.12)}.skst.s-Declining{color:#B91C1C;background:rgba(220,38,38,.1)}.skst.s-Stable{color:var(--mu);background:var(--sub)}.skst.s-New{color:#6D28D9;background:rgba(124,58,237,.1)}.skst.s-Dormant{color:#B45309;background:rgba(217,119,6,.12)}
 .ic.s-Growing{color:#047857}.ic.s-Declining{color:#B91C1C}.ic.s-New{color:#6D28D9}.ic.s-Dormant{color:#B45309}.ic.s-Stable{color:var(--mu)}
 [data-theme=dark] .skst.s-Growing,[data-theme=dark] .ic.s-Growing{color:#6EE7B7}[data-theme=dark] .skst.s-Growing{background:rgba(52,211,153,.13)}
@@ -1147,7 +1190,7 @@ html .skseg button.on,html .sksw button.on,html .stpf button.on{background:#fff;
 [data-theme=dark] .up{color:#34D399}[data-theme=dark] .dn{color:#F87171}
 [data-theme=dark] .skkp .dl.up{color:#34D399}[data-theme=dark] .skkp .dl.dn{color:#F87171}
 [data-theme=dark] .sktr{border-color:#3A4A44;color:#B6C4BF}[data-theme=dark] .sktr.t1{border-color:#34D399;color:#6EE7B7}
-[data-theme=dark] .skpg button,[data-theme=dark] .skpg select{background:#0C1311;border-color:var(--bd2)}
+[data-theme=dark] .skpg button,[data-theme=dark] .skpg select{background:var(--sub);border-color:var(--bd2)}
 [data-theme=dark] .skt th,[data-theme=dark] .skt th.c0,[data-theme=dark] .skt td.c0{background:var(--card)}
 [data-theme=dark] .skt th.skp{color:#FDBA74}
 .pill.qp2{background:#FEE2E2;color:#991B1B}.pill.qp1{background:#FEF3C7;color:#92400E}.pill.qp0{background:#DCFCE7;color:#166534}
@@ -1405,10 +1448,26 @@ return tabs+(OK.dept?okView(c):okDepts(c))};
 // ---- UI shell (theme, sidebar collapse, mobile drawer, filter summary) – presentation only
 function sbCol(){const c=document.body.classList.toggle('sbc');lss('ng_sbc',c?'1':'');sbBtn()}
 function sbBtn(){const b=$('.sbt');if(b)b.innerHTML=IC.panel}
-function thTog(){const d=document.documentElement,n=d.dataset.theme=='dark'?'light':'dark';d.dataset.theme=n;lss('ng_theme',n);uiDeco()}
+function thTog(){const d=document.documentElement,n=d.dataset.theme=='dark'?'light':'dark';d.dataset.theme=n;lss('ng_theme',n);gemApply(d.dataset.gem,1);uiDeco()}
+// ---- gem themes (accent colour), appearance and motion – presentation only
+const GEMS=[['sapphire','Sapphire','Deep blue','#4C6EF5','#3B5BDB','#91A7FF','#fff'],['emerald','Emerald','Nurturing green','#059669','#047857','#34D399','#fff'],['rubellite','Rubellite','Intense pink','#E0287A','#C2185B','#F472B6','#fff'],['topaz','Topaz','Imperial orange','#EA6A12','#C2540A','#FB923C','#fff'],['amethyst','Amethyst','Violet','#7C3AED','#6D28D9','#A78BFA','#fff'],['aquamarine','Aquamarine','Light blue','#0EA5E9','#0284C7','#7DD3FC','#04202B'],['peridot','Peridot','Lime green','#7FA51E','#5E7C12','#C6E84B','#1A2300'],['tourmaline','Tourmaline','Teal','#0F9488','#0D7A70','#2DD4BF','#fff'],['onyx','Onyx','Black and ivory','#18181B','#09090B','#E4E4E7','#fff'],['diamond','Diamond','White and sparkle','#64748B','#475569','#CBD5E1','#fff']];
+function gemApply(id,anim){const g=GEMS.find(x=>x[0]==id)||GEMS[1],d=document.documentElement,dk=d.dataset.theme=='dark';let ac=g[3],acd=g[4],aco=g[6];if(dk&&g[0]=='onyx'){ac='#E4E4E7';acd='#FAFAFA';aco='#09090B'}if(dk&&g[0]=='diamond'){ac='#CBD5E1';acd='#E2E8F0';aco='#0F172A'}if(dk&&['peridot','aquamarine'].includes(g[0]))ac=g[5];
+const rgb=ac.match(/\w\w/g).map(x=>parseInt(x,16)).join(',');if(anim){d.classList.add('tht');clearTimeout(gemApply.t);gemApply.t=setTimeout(()=>d.classList.remove('tht'),450)}
+d.style.setProperty('--ac',ac);d.style.setProperty('--acd',dk?g[5]:acd);d.style.setProperty('--acr',rgb);d.style.setProperty('--acl',g[5]);d.style.setProperty('--aco',aco);d.dataset.gem=g[0];const mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=ac}
+function gemSet(id){lss('ng_gem',id);gemApply(id,1);gemOpen(1)}
+function gemDark(v){const d=document.documentElement;if((d.dataset.theme=='dark')!=v){d.dataset.theme=v?'dark':'light';lss('ng_theme',d.dataset.theme)}gemApply(d.dataset.gem,1);uiDeco();gemOpen(1)}
+function gemNav(c){if(document.body.classList.contains('sbc')!=c)sbCol();gemOpen(1)}
+function gemOpen(keep){let p=$('#gemp');if(p&&!keep){p.remove();return}const b=$('.gemb');if(!b)return;const r=b.getBoundingClientRect(),d=document.documentElement,dk=d.dataset.theme=='dark',cur=d.dataset.gem||'emerald',col=document.body.classList.contains('sbc');
+const html=`<h6>Workspace theme</h6><div class="gg">${GEMS.map(g=>`<button class="${g[0]==cur?'on':''}" onclick="gemSet('${g[0]}')"><i style="background:${dk&&g[0]=='onyx'?'#E4E4E7':g[3]};--g0:${g[3]}55"></i><span>${g[1]}<small>${g[2]}</small></span></button>`).join('')}</div><h6>Appearance</h6><div class="gs"><button class="${dk?'':'on'}" onclick="gemDark(false)">Light</button><button class="${dk?'on':''}" onclick="gemDark(true)">Dark</button></div><h6>Navigation</h6><div class="gs" style="margin:0"><button class="${col?'':'on'}" onclick="gemNav(false)">Sidebar</button><button class="${col?'on':''}" onclick="gemNav(true)">Collapsed</button></div>`;
+if(!p){p=document.createElement('div');p.id='gemp';p.setAttribute('role','dialog');p.setAttribute('aria-label','Workspace theme');document.body.appendChild(p)}p.innerHTML=html;p.style.top=(r.bottom+8)+'px';p.style.left=Math.max(8,Math.min(innerWidth-338,r.right-330))+'px'}
+document.addEventListener('click',e=>{const p=$('#gemp');if(p&&!e.target.closest('#gemp')&&!e.target.closest('.gemb'))p.remove()});
+document.addEventListener('keydown',e=>{if(e.key=='Escape')$('#gemp')?.remove()});
+let _sig='';function ngEnter(){const s=[S.mod,S.seg,S.v,typeof QC!='undefined'?QC.tab+'|'+QC.slv:''].join('|'),c=$('#ct');if(!c||s==_sig)return;_sig=s;c.classList.remove('enter');void c.offsetWidth;c.classList.add('enter');clearTimeout(ngEnter.t);ngEnter.t=setTimeout(()=>c.classList.remove('enter'),900)}
+gemApply((()=>{try{return localStorage.getItem('ng_gem')||'emerald'}catch(e){return'emerald'}})());
+
 function uiDeco(){const h=$('#hd');if(!h||!ME)return;document.body.classList.remove('sbo');
 if(!h.querySelector('.hbtn'))h.insertAdjacentHTML('afterbegin',`<button class="hbtn" onclick="document.body.classList.add('sbo')" aria-label="Open navigation">${IC.menu}</button>`);
-h.querySelector('.thb')?.remove();const um=h.querySelector('.um'),dk=document.documentElement.dataset.theme=='dark',tb=`<button class="thb" onclick="thTog()" aria-label="Switch to ${dk?'light':'dark'} theme" title="Switch to ${dk?'light':'dark'} theme">${dk?IC.sun:IC.moon}</button>`;um?um.insertAdjacentHTML('beforebegin',tb):h.insertAdjacentHTML('beforeend',tb);
+h.querySelector('.thb')?.remove();const um=h.querySelector('.um'),dk=document.documentElement.dataset.theme=='dark',tb=`<button class="thb" onclick="thTog()" aria-label="Switch to ${dk?'light':'dark'} theme" title="Switch to ${dk?'light':'dark'} theme">${dk?IC.sun:IC.moon}</button>`;h.querySelector('.gemb')?.remove();const gb=`<button class="gemb" onclick="event.stopPropagation();gemOpen()" aria-label="Workspace theme" title="Workspace theme"><i></i></button>`;um?um.insertAdjacentHTML('beforebegin',gb+tb):h.insertAdjacentHTML('beforeend',gb+tb);ngEnter();
 const f=$('#fb');if(S.mod!='sales'||S.v=='su'||!f||f.style.display=='none'||!S.from||!S.to)return;
 const tgs=f.querySelectorAll(':scope>.tg');if(tgs[1])tgs[1].insertAdjacentHTML('afterend','<span class="fdiv"></span>');if(tgs[2])tgs[2].insertAdjacentHTML('beforebegin','<span class="fdiv"></span>');
 const dr=Math.round((S.to-S.from)/864e5)+1,all=Object.keys(PL).length,cs=f.querySelector('select');if(S.cat&&cs)cs.classList.add('fact');
